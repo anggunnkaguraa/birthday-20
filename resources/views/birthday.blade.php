@@ -47,13 +47,6 @@
             transform: translateY(-4px) rotate(0deg) !important;
             box-shadow: 0 18px 35px -12px rgba(45, 42, 38, 0.14);
         }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-terracotta/30 selection:text-charcoal">
@@ -124,142 +117,48 @@
             </div>
         </section>
 
-        <!-- F2. Digital Time Capsule: Milestone Photo Slider / Carousel -->
+        <!-- F2. Digital Time Capsule: Milestone Photo Grid -->
         <section id="timeline" class="border-t border-sand/70 bg-linen/60 px-5 py-16 sm:px-8 sm:py-24">
             <div class="mx-auto max-w-5xl">
-                <div class="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:items-end md:text-left">
-                    <div class="max-w-xl">
-                        <p class="text-xs font-semibold uppercase tracking-widest text-terracotta-dark">Kilas Balik</p>
-                        <h2 class="mt-2 font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
-                            Galeri Perjalanan Hidup
-                        </h2>
-                        <p class="mt-2.5 text-sm leading-relaxed text-taupe sm:text-base">
-                            Geser ke samping untuk melihat potongan memori dari masa kecil hingga resmi menginjak usia 20.
-                        </p>
-                    </div>
-
-                    <!-- Desktop & Mobile Controls + Slide Counter -->
-                    <div class="flex items-center gap-3">
-                        <span id="slider-counter" class="rounded-full border border-sand bg-cream px-3.5 py-1.5 text-xs font-semibold text-taupe">
-                            1 / 10
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <button
-                                type="button"
-                                id="slider-prev"
-                                aria-label="Foto sebelumnya"
-                                class="flex h-10 w-10 items-center justify-center rounded-full border border-sand bg-cream text-charcoal shadow-xs transition hover:border-terracotta hover:bg-terracotta/15 disabled:cursor-not-allowed disabled:opacity-40"
-                            >
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
-                                </svg>
-                            </button>
-                            <button
-                                type="button"
-                                id="slider-next"
-                                aria-label="Foto berikutnya"
-                                class="flex h-10 w-10 items-center justify-center rounded-full border border-sand bg-cream text-charcoal shadow-xs transition hover:border-terracotta hover:bg-terracotta/15 disabled:cursor-not-allowed disabled:opacity-40"
-                            >
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
+                <div class="mx-auto max-w-2xl text-center">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-terracotta-dark">Kilas Balik</p>
+                    <h2 class="mt-2 font-serif text-3xl font-semibold text-charcoal sm:text-4xl">
+                        Tiga Babak Perjalanan
+                    </h2>
+                    <p class="mt-3 text-sm leading-relaxed text-taupe sm:text-base">
+                        Potongan memori dari masa kecil hingga resmi menginjak kepala dua.
+                    </p>
                 </div>
 
                 @php
-                    $resolvePhoto = function (int $slot): string {
-                        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
-                            $relative = "images/foto-{$slot}.{$ext}";
-                            if (file_exists(public_path($relative))) {
-                                return asset($relative) . '?v=' . filemtime(public_path($relative));
-                            }
-                        }
-                        $fallbacks = [
-                            'images/milestone-childhood.png',
-                            'images/milestone-school.png',
-                            'images/milestone-twenty.png',
-                        ];
-                        return asset($fallbacks[($slot - 1) % 3]);
-                    };
-
                     $milestones = [
                         [
-                            'period' => '2006 – 2008',
-                            'title' => 'Langkah Pertama',
-                            'caption' => 'Awal mula cerita di dunia. Masih kecil, polos, dan selalu penasaran dengan hal-hal baru di sekitar.',
-                            'image' => $resolvePhoto(1),
+                            'period' => '2006 – 2012',
+                            'title' => 'Babak 01: Masa Kecil',
+                            'caption' => 'Hari-hari penuh rasa ingin tahu, tawa tanpa beban, sore yang dihabiskan bermain bersama teman sebaya, dan mimpi-mimpi besar yang masih sederhana.',
+                            'image' => asset('images/milestone-childhood.png'),
+                            'rotate' => 'md:-rotate-2',
                         ],
                         [
-                            'period' => '2009 – 2011',
-                            'title' => 'Masa TK & Bermain',
-                            'caption' => 'Sore yang dihabiskan bermain tanpa kenal waktu, pulang dengan tawa dan cerita lucu setiap hari.',
-                            'image' => $resolvePhoto(2),
-                        ],
-                        [
-                            'period' => '2012 – 2015',
-                            'title' => 'Awal Sekolah Dasar',
-                            'caption' => 'Seragam merah putih pertama, belajar membaca, menulis, dan mengenal arti teman sebangku.',
-                            'image' => $resolvePhoto(3),
-                        ],
-                        [
-                            'period' => '2016 – 2018',
-                            'title' => 'Lulus SD & Masuk SMP',
-                            'caption' => 'Mulai beranjak remaja, belajar mandiri, dan menemukan hobi-hobi kecil yang bikin betah seharian.',
-                            'image' => $resolvePhoto(4),
-                        ],
-                        [
-                            'period' => '2019 – 2020',
-                            'title' => 'Masa Putih Biru',
-                            'caption' => 'Banyak cerita di koridor sekolah, tugas kelompok mendadak, dan tawa yang masih hangat diingat.',
-                            'image' => $resolvePhoto(5),
-                        ],
-                        [
-                            'period' => '2021 – 2022',
-                            'title' => 'Babak Putih Abu-Abu',
-                            'caption' => 'Bertumbuh bersama sahabat SMA, belajar menghadapi tantangan, dan mulai memikirkan masa depan.',
-                            'image' => $resolvePhoto(6),
-                        ],
-                        [
-                            'period' => '2023',
-                            'title' => 'Kelulusan & Langkah Baru',
-                            'caption' => 'Melepas masa sekolah dengan penuh syukur, siap membuka lembaran baru yang lebih luas.',
-                            'image' => $resolvePhoto(7),
-                        ],
-                        [
-                            'period' => '2024',
-                            'title' => 'Dunia Perkuliahan',
-                            'caption' => 'Lingkungan baru, teman-teman baru, dan pelajaran hidup tentang tanggung jawab serta manajemen waktu.',
-                            'image' => $resolvePhoto(8),
-                        ],
-                        [
-                            'period' => '2025',
-                            'title' => 'Menjelang Kepala Dua',
-                            'caption' => 'Belajar lebih tenang menghadapi perubahan, mensyukuri proses, dan merayakan hal-hal sederhana.',
-                            'image' => $resolvePhoto(9),
+                            'period' => '2013 – 2023',
+                            'title' => 'Babak 02: Masa Sekolah & Remaja',
+                            'caption' => 'Belajar mengenal jati diri, menemukan sahabat sejati di bangku sekolah, melewati ujian pertama tentang kegagalan, dan berani melangkah keluar dari zona nyaman.',
+                            'image' => asset('images/milestone-school.png'),
+                            'rotate' => 'md:rotate-1',
                         ],
                         [
                             'period' => '2026',
-                            'title' => 'Selamat Datang, Usia 20',
-                            'caption' => 'Babak baru resmi dimulai! Semoga selalu sehat, bahagia, dan dikelilingi orang-orang yang tulus.',
-                            'image' => $resolvePhoto(10),
+                            'title' => 'Babak 03: Usia 20',
+                            'caption' => 'Memasuki dekade baru dengan hati yang lebih tenang. Masih terus belajar, mensyukuri hal-hal kecil, dan siap menulis bab terbaik berikutnya.',
+                            'image' => asset('images/milestone-twenty.png'),
+                            'rotate' => 'md:rotate-2',
                         ],
                     ];
                 @endphp
 
-                <!-- Horizontal Scroll-Snap Carousel -->
-                <div
-                    id="milestone-slider"
-                    class="no-scrollbar mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4"
-                    tabindex="0"
-                    aria-label="Galeri foto perjalanan hidup"
-                >
-                    @foreach ($milestones as $index => $milestone)
-                        <article
-                            data-slide-index="{{ $index }}"
-                            class="polaroid-card w-[82%] shrink-0 snap-start rounded-2xl border border-sand bg-cream p-4 shadow-md sm:w-[62%] lg:w-[calc((100%-3rem)/3)]"
-                        >
+                <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+                    @foreach ($milestones as $milestone)
+                        <article class="polaroid-card {{ $milestone['rotate'] }} rounded-2xl border border-sand bg-cream p-4 shadow-md">
                             <div class="aspect-[4/5] overflow-hidden rounded-xl bg-sand/50">
                                 <img
                                     src="{{ $milestone['image'] }}"
@@ -269,14 +168,9 @@
                                 >
                             </div>
                             <div class="px-1 pb-2 pt-4">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="inline-block rounded-full bg-sand/80 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-taupe">
-                                        {{ $milestone['period'] }}
-                                    </span>
-                                    <span class="text-[11px] font-medium text-taupe/70">
-                                        #{{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
-                                    </span>
-                                </div>
+                                <span class="inline-block rounded-full bg-sand/80 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-taupe">
+                                    {{ $milestone['period'] }}
+                                </span>
                                 <h3 class="mt-2.5 font-serif text-xl font-semibold text-charcoal">
                                     {{ $milestone['title'] }}
                                 </h3>
@@ -285,18 +179,6 @@
                                 </p>
                             </div>
                         </article>
-                    @endforeach
-                </div>
-
-                <!-- Dot Indicators -->
-                <div id="slider-dots" class="mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Navigasi slide">
-                    @foreach ($milestones as $index => $milestone)
-                        <button
-                            type="button"
-                            data-dot-index="{{ $index }}"
-                            aria-label="Lihat foto {{ $index + 1 }}"
-                            class="h-2.5 rounded-full transition-all {{ $index === 0 ? 'w-6 bg-terracotta-dark' : 'w-2.5 bg-sand hover:bg-terracotta/70' }}"
-                        ></button>
                     @endforeach
                 </div>
             </div>
@@ -799,96 +681,6 @@
                 closeGiftModal();
             }
         });
-
-        // Milestone Photo Slider / Carousel Logic
-        (function initMilestoneSlider() {
-            const slider = document.getElementById('milestone-slider');
-            const prevBtn = document.getElementById('slider-prev');
-            const nextBtn = document.getElementById('slider-next');
-            const counterEl = document.getElementById('slider-counter');
-            const dotsContainer = document.getElementById('slider-dots');
-
-            if (!slider || !prevBtn || !nextBtn || !counterEl || !dotsContainer) {
-                return;
-            }
-
-            const slides = Array.from(slider.querySelectorAll('[data-slide-index]'));
-            const dots = Array.from(dotsContainer.querySelectorAll('[data-dot-index]'));
-            const totalSlides = slides.length;
-            let activeIndex = 0;
-            let scrollRaf = null;
-
-            function getSlideStep() {
-                if (slides.length < 2) {
-                    return slides[0] ? slides[0].offsetWidth : 300;
-                }
-                return slides[1].offsetLeft - slides[0].offsetLeft;
-            }
-
-            function updateUI(index) {
-                activeIndex = Math.max(0, Math.min(index, totalSlides - 1));
-                counterEl.textContent = `${activeIndex + 1} / ${totalSlides}`;
-
-                dots.forEach((dot, i) => {
-                    if (i === activeIndex) {
-                        dot.classList.remove('w-2.5', 'bg-sand', 'hover:bg-terracotta/70');
-                        dot.classList.add('w-6', 'bg-terracotta-dark');
-                    } else {
-                        dot.classList.remove('w-6', 'bg-terracotta-dark');
-                        dot.classList.add('w-2.5', 'bg-sand', 'hover:bg-terracotta/70');
-                    }
-                });
-
-                const maxScroll = slider.scrollWidth - slider.clientWidth;
-                prevBtn.disabled = slider.scrollLeft <= 4;
-                nextBtn.disabled = slider.scrollLeft >= maxScroll - 4;
-            }
-
-            function goToSlide(index) {
-                const clamped = Math.max(0, Math.min(index, totalSlides - 1));
-                const target = slides[clamped];
-                if (target) {
-                    slider.scrollTo({
-                        left: target.offsetLeft - slider.offsetLeft,
-                        behavior: 'smooth',
-                    });
-                    updateUI(clamped);
-                }
-            }
-
-            prevBtn.addEventListener('click', () => {
-                const step = getSlideStep();
-                slider.scrollBy({ left: -step, behavior: 'smooth' });
-            });
-
-            nextBtn.addEventListener('click', () => {
-                const step = getSlideStep();
-                slider.scrollBy({ left: step, behavior: 'smooth' });
-            });
-
-            dots.forEach((dot) => {
-                dot.addEventListener('click', () => {
-                    const idx = parseInt(dot.getAttribute('data-dot-index'), 10);
-                    if (!Number.isNaN(idx)) {
-                        goToSlide(idx);
-                    }
-                });
-            });
-
-            slider.addEventListener('scroll', () => {
-                if (scrollRaf) {
-                    cancelAnimationFrame(scrollRaf);
-                }
-                scrollRaf = requestAnimationFrame(() => {
-                    const step = getSlideStep();
-                    const current = step > 0 ? Math.round(slider.scrollLeft / step) : 0;
-                    updateUI(current);
-                });
-            }, { passive: true });
-
-            window.addEventListener('resize', () => updateUI(activeIndex));
-            updateUI(0);
-        })();
     </script>
 </body>
 </html>
